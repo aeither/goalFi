@@ -23,7 +23,7 @@ import { create } from "zustand";
 import { deployment } from "./sdk";
 
 const RPC_URL = (import.meta.env.VITE_SOLANA_RPC_URL as string | undefined) || deployment.rpcUrl;
-const WS_URL = RPC_URL.replace(/^http/, "ws").replace(":8899", ":8900");
+const WS_URL = (import.meta.env.VITE_SOLANA_WS_URL as string | undefined) || RPC_URL.replace(/^http/, "ws").replace(":8899", ":8900");
 const CHAIN = (deployment.cluster === "devnet" ? "solana:devnet" : "solana:localnet") as `solana:${string}`;
 const GAS_STATION = (import.meta.env.VITE_GAS_STATION_URL as string | undefined) || "http://localhost:8790";
 export type UiWallet = WalletState["wallets"][number];

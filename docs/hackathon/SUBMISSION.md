@@ -8,7 +8,7 @@ Branch `hackathon/risk-engine-live`. Program id `3YGNQXegT7ALx2tnxqsPbeXmW1DfMcN
 | Live demo URL | **https://goalfi.fulinlabs.com** (Solana devnet; vault `8Yg7TLNhp1gYW3JzWqBVPrsF4EVSzNJUUvJhWcurpzpY`) |
 | Demo video | TBD |
 | Repo | this repository |
-| Cluster | localnet verified (104/104 solvency invariants, `cargo test` 22 passed); devnet deploy pending |
+| Cluster | Solana devnet, live (`verify.ts` 68/68 invariants on the devnet book); localnet verified 104/104, `cargo test` 22 passed |
 
 ## Tagline
 
@@ -28,7 +28,7 @@ Then we made the book checkable. Proof of Solvency recomputes 104 invariants fro
 
 Also: a Risk Room with the live matrix, red line, netting metric and a labelled what-if waterfall; a bet-slip preview showing, before signing, how your bet moves the worst case and whether it earns a rebate; and a labelled flow bot with test USDC.
 
-Limits: one trusted oracle key, a known parlay-lock caveat, devnet pending. A teammate wrote the base program; our additions are listed separately.
+Limits: one trusted oracle key and a known parlay-lock caveat. Live on Solana devnet. A teammate wrote the base program; our additions are listed separately.
 
 ## Problem
 
@@ -69,7 +69,7 @@ Please read this carefully; the owner must confirm the first column before submi
 | `baf4ca3` | UX fixes from the judge review (Risk-first mobile nav, stable market selection, plain-language KPIs, opaque bet overlays, Bet Placed to Risk Room link, betting-open status fix, cluster-aware copy) |
 | `ef59583`, `6b8416c` | Docs aligned with code; original program id restored |
 
-Deployed: program `3YGNQXegT7ALx2tnxqsPbeXmW1DfMcNvczhmPbQv7Fae` on Solana devnet, app at https://goalfi.fulinlabs.com (Cloudflare Worker: static app + same-origin proxies for the data API, risk engine and devnet RPC). Still to do: demo video recording, Solflare and Phantom manual test.
+Deployed: program `3YGNQXegT7ALx2tnxqsPbeXmW1DfMcNvczhmPbQv7Fae` on Solana devnet, app at https://goalfi.fulinlabs.com (Cloudflare Worker: static app + same-origin proxies for the data API, risk engine and devnet RPC). Demo video recorded on the live devnet site (script: `VOICEOVER.md`). Still to do: Solflare and Phantom manual test.
 
 ## Why Solana
 
@@ -179,7 +179,7 @@ This works on Solana because the risk check, the rebate and the transfer are one
 
 ## Known limitations
 
-- Devnet deploy, public URL and demo video not done at time of writing. Screenshots are localnet.
+- Screenshots in `screenshots/` are from localnet; the demo video is from the live devnet site.
 - Test USDC only. No real-money path and no legal clearance.
 - Single trusted oracle key (prices, kickoff, results; `max_odds_age` = 1800 s, bounded 60..3600 s on-chain). No dispute mechanism; the oracle can still move `kickoff`.
 - Netting rebate: singles only, at most +1.5% on profit; economic-attack analysis is informal. The vault starts with an empty reserve (it fills from 40% of house profit), so the reserve tier of the waterfall does little at launch.

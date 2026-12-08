@@ -21,7 +21,7 @@ export type CellChanges = Record<string, Record<number, { delta: bigint; at: num
 
 export const RPC_URL = (import.meta.env.VITE_SOLANA_RPC_URL as string | undefined) || deployment.rpcUrl;
 // Same rule as wallet.ts: localnet's websocket listens one port above the RPC.
-const WS_URL = RPC_URL.replace(/^http/, "ws").replace(":8899", ":8900");
+const WS_URL = (import.meta.env.VITE_SOLANA_WS_URL as string | undefined) || RPC_URL.replace(/^http/, "ws").replace(":8899", ":8900");
 
 const POLL_MS = 3_000;
 const SAFETY_POLL_MS = 20_000;

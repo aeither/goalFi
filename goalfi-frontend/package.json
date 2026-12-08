@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:dev": "vite build --mode development",
-    "build:cf": "VITE_SOLANA_RPC_URL=https://goalfi.fulinlabs.com/rpc VITE_GAS_STATION_URL=https://keeper-production-707ec6e6.up.railway.app VITE_API_ORIGIN=/matches VITE_RISK_ENGINE_BASE=/vault/v6/risk-engine vite build",
+    "build:cf": "VITE_SOLANA_RPC_URL=https://goalfi.fulinlabs.com/rpc VITE_SOLANA_WS_URL=wss://api.devnet.solana.com VITE_GAS_STATION_URL=https://keeper-production-707ec6e6.up.railway.app VITE_API_ORIGIN=/matches VITE_RISK_ENGINE_BASE=/vault/v6/risk-engine vite build",
     "deploy:cf": "bun run build:cf && bunx wrangler@4 deploy",
     "lint": "eslint .",
     "preview": "vite preview",

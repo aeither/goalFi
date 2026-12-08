@@ -1147,6 +1147,9 @@ const BetConfirmationFlow = () => {
       if (superseded()) throw new Error("aborted: the slip changed before signing");
       if (!address || senderAddressRef.current !== address) throw new SlipBlockedError(WALLET_MISMATCH_TEXT);
 
+      // Snapshot the preview before signing: once the bet lands, the live market refresh recomputes the
+      // preview against the post-bet matrix, which would double-count this ticket on the receipt.
+      const previewAtSign = riskPreviewRef.current;
       const { bet, signature } = await placeBet({
         isParlay,
         selections,
@@ -1155,8 +1158,7 @@ const BetConfirmationFlow = () => {
       });
       useAppStore.getState().setBetFlowTicketId(bet);
       placedSignatures.set(String(bet), signature);
-      const previewNow = riskPreviewRef.current;
-      const firstLeg = previewNow.status === "ready" ? previewNow.decision.legs[0] : undefined;
+      const firstLeg = previewAtSign.status === "ready" ? previewAtSign.decision.legs[0] : undefined;
       if (firstLeg) placedWorstCase.set(String(bet), { before: firstLeg.oldLoss, after: firstLeg.newLoss });
 
       setTxSubmitted(true);
